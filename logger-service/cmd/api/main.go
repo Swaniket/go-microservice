@@ -70,8 +70,8 @@ func connectToMongo() (*mongo.Client, error) {
 	// Create connection options
 	clientOptions := options.Client().ApplyURI(mongoURL)
 	clientOptions.SetAuth(options.Credential{
-		Username: "admin",
-		Password: "password",
+		Username: "admin",    // Pull from env in PROD
+		Password: "password", // Pull from env in PROD
 	})
 
 	// Connect
@@ -85,15 +85,3 @@ func connectToMongo() (*mongo.Client, error) {
 
 	return c, nil
 }
-
-// func (app *Config) serve() {
-// 	srv := &http.Server{
-// 		Addr:    fmt.Sprintf(":%s", webPort),
-// 		Handler: app.routes(),
-// 	}
-
-// 	err := srv.ListenAndServe()
-// 	if err != nil {
-// 		log.Panic()
-// 	}
-// }
